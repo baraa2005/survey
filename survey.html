@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Usage Survey</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #ffe4e1; /* وردي فاتح */
+        direction: ltr;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        text-align: center;
+        color: #555;
+        padding: 30px 0;
+    }
+    form {
+        max-width: 650px;
+        margin: 20px auto;
+        background-color: #ffffffcc;
+        padding: 25px 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    label {
+        display: block;
+        margin-top: 20px;
+        font-weight: 600;
+        color: #333;
+    }
+    input[type="text"], input[type="number"], select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+        border-color: #ff69b4;
+        box-shadow: 0 0 5px #ff69b4;
+        outline: none;
+    }
+    .radio-group {
+        display: flex;
+        gap: 30px;
+        margin-top: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .radio-group label {
+        display: flex;
+        align-items: center;
+        font-weight: normal;
+    }
+    .radio-group input {
+        margin-left: 5px;
+        transform: scale(1.2);
+    }
+    button {
+        margin-top: 30px;
+        padding: 12px 25px;
+        background-color: #ff69b4; /* وردي */
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    button:hover {
+        background-color: #ff1493;
+        transform: scale(1.05);
+    }
+    select option {
+        padding: 5px;
+    }
+    .thank-you {
+        display: none;
+        text-align: center;
+        font-size: 1.2rem;
+        color: #333;
+        margin-top: 20px;
+    }
+    @media (max-width: 600px) {
+        form {
+            padding: 20px 15px;
+        }
+        .radio-group {
+            flex-direction: column;
+            gap: 15px;
+        }
+        button {
+            width: 100%;
+            font-size: 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Social Media Usage Survey</h1>
+
+<form id="surveyForm" action="https://formspree.io/f/xnnejkjy" method="POST">
+
+    <!-- Full Name -->
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+    <!-- Gender -->
+    <label>Gender:</label>
+    <div class="radio-group">
+        <label><input type="radio" id="male" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" id="female" name="gender" value="Female"> Female</label>
+    </div>
+
+    <!-- University -->
+    <label for="university">University Name:</label>
+    <input type="text" id="university" name="university" placeholder="Enter your university name" required>
+
+    <!-- Academic Year -->
+    <label for="year">Academic Year:</label>
+    <select id="year" name="year" required>
+        <option value="">Select your academic year</option>
+        <option value="First">First</option>
+        <option value="Second">Second</option>
+        <option value="Third">Third</option>
+        <option value="Fourth">Fourth</option>
+        <option value="Fifth">Fifth</option>
+    </select>
+
+    <!-- Hours on Social Media -->
+    <label for="hours">Average Daily Hours on Social Media:</label>
+    <input type="number" id="hours" name="hours" min="0" max="24" placeholder="Enter hours per day" required>
+
+    <!-- Academic Performance Before -->
+    <label>Academic Performance Before Heavy Social Media Use:</label>
+    <div class="radio-group">
+        <label><input type="radio" name="academic_before" value="Excellent" required> Excellent</label>
+        <label><input type="radio" name="academic_before" value="Very Good"> Very Good</label>
+        <label><input type="radio" name="academic_before" value="Good"> Good</label>
+        <label><input type="radio" name="academic_before" value="Bad"> Bad</label>
+    </div>
+
+    <!-- Academic Performance After -->
+    <label>Academic Performance After Heavy Social Media Use:</label>
+    <div class="radio-group">
+        <label><input type="radio" name="academic_after" value="Excellent" required> Excellent</label>
+        <label><input type="radio" name="academic_after" value="Very Good"> Very Good</label>
+        <label><input type="radio" name="academic_after" value="Good"> Good</label>
+        <label><input type="radio" name="academic_after" value="Bad"> Bad</label>
+    </div>
+
+    <!-- Purpose of Using Social Media -->
+    <label>Purpose of Using Social Media:</label>
+    <div class="radio-group">
+        <label><input type="checkbox" name="purpose" value="Study"> For Study</label>
+        <label><input type="checkbox" name="purpose" value="Entertainment"> For Entertainment</label>
+    </div>
+
+    <!-- Preferred Platform -->
+    <label for="platform">Most Used Social Media Platform:</label>
+    <select id="platform" name="platform" required>
+        <option value="">Select platform</option>
+        <option value="TikTok">TikTok</option>
+        <option value="Facebook">Facebook</option>
+        <option value="Twitter">Twitter</option>
+        <option value="WhatsApp">WhatsApp</option>
+        <option value="Instagram">Instagram</option>
+        <option value="Snapchat">Snapchat</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <button type="submit">Submit Survey</button>
+</form>
+
+<!-- رسالة الشكر -->
+<div id="thankYouMessage" class="thank-you">
+    Thank you for your contribution and support! 😊
+</div>
+
+<script>
+    const form = document.getElementById('surveyForm');
+    const thankYou = document.getElementById('thankYouMessage');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: form.method,
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                form.style.display = 'none';
+                thankYou.style.display = 'block';
+            } else {
+                console.error(response);
+                alert('Oops! There was a problem submitting your form. Check your Formspree ID.');
+            }
+        }).catch(error => {
+            console.error(error);
+            alert('Oops! There was a problem submitting your form. Check your Formspree ID.');
+        });
+    });
+</script>
+
+</body>
+</html>
